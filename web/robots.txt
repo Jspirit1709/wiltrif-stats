@@ -1,0 +1,24 @@
+# Collecting Wiltrif's stats with a script? No need to crawl: every pro game since 2011 is a free CSV download
+# (one tournament, or a league's whole year at once) at https://riftwise.gg/stats/data, which also documents the
+# JSON files behind every page. Please credit riftwise.gg, and keep it to about one request a second. Thank you!
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Allow: /api/push/schedule
+Disallow: /*?*
+Allow: /match/*?g=
+Allow: /*/match/*?g=
+Allow: /stats/data?year=
+Allow: /*/stats/data?year=
+Allow: /*.css?*
+Allow: /*.js?*
+Allow: /*.png?*
+Allow: /*.jpg?*
+Allow: /*.svg?*
+Allow: /*.webp?*
+Allow: /*.ico?*
+Allow: /*.woff2?*
+Allow: /*.webmanifest?*
+
+Sitemap: https://riftwise.gg/sitemap.xml

@@ -1,0 +1,687 @@
+@import "tailwindcss";
+
+/* Theme colours. Tailwind classes like bg-rw-surface or text-rw-accent/50 read these variables, and a theme
+   (src/theme.ts, Settings -> Display) is a set of values for them on <html data-theme="...">. */
+@theme inline {
+  --color-rw-bg: var(--rw-bg);
+  --color-rw-deep: var(--rw-deep);
+  --color-rw-surface: var(--rw-surface);
+  --color-rw-panel: var(--rw-panel);
+  --color-rw-raised: var(--rw-raised);
+  --color-rw-border: var(--rw-border);
+  --color-rw-line: var(--rw-line);
+  --color-rw-accent: var(--rw-accent);
+  --color-rw-accent2: var(--rw-accent-2);
+  --color-rw-text: var(--rw-text);
+  --color-rw-sub: var(--rw-sub);
+  --color-rw-muted: var(--rw-muted);
+  --color-rw-teal: var(--rw-teal);
+  --color-rw-red: var(--rw-red);
+  --color-rw-rose: var(--rw-red);
+  /* the two sides of a matchup (win chance, head to head, gold share, form): team 1 and team 2, win and loss */
+  --color-rw-side-a: var(--rw-side-a);
+  --color-rw-side-b: var(--rw-side-b);
+}
+
+/* light:... applies on the light theme only: for the few fixed brand colours (Twitch, YouTube) that need a darker
+   shade to read on its pale background */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Faces and corners (every theme). System fonts only, nothing to download: headings in one condensed face (font-head),
+   numbers in a monospace face with even-width digits so columns line up (font-num, and every tabular-nums). Corners
+   as in the approved mockup (TV 2026-11-03): cards 12px (rounded-xl), buttons and boxes 9px (rounded-lg), small chips
+   6px (rounded-md); rounded-full stays round (dots, avatars, live badges). In px, so they don't grow with the
+   17.5px root size. */
+@theme {
+  --font-head: "Bahnschrift SemiCondensed", Bahnschrift, "Avenir Next Condensed", "Arial Narrow", sans-serif-condensed, "Segoe UI", system-ui, sans-serif;
+  --font-num: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius-md: 6px;
+  --radius-lg: 9px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  /* extra window-width breakpoints. Named, not min-[1600px]: Tailwind puts px breakpoints before the rem ones,
+     so "xl:grid-cols-3 min-[1800px]:grid-cols-4" stayed at 3 columns on every big screen. */
+  --breakpoint-tab: 57.5rem; /* 920px: the tab bar has room for full labels */
+  --breakpoint-3xl: 100rem; /* 1600px: pages go to two columns (App.css .rw-page) */
+  --breakpoint-4xl: 112.5rem; /* 1800px */
+  --breakpoint-5xl: 143.75rem; /* 2300px: three columns */
+}
+
+@layer base {
+  /* Rift (default): deep indigo with soft Rift Herald violet and warm Hextech gold */
+  :root,
+  :root[data-theme="rift"] {
+    --rw-bg: #0c0a1d;
+    --rw-deep: #09071a;
+    --rw-surface: #151230;
+    --rw-panel: #151230e6; /* page panels: the surface at 90%, the team bubbles faint behind */
+    --rw-raised: #201b44;
+    --rw-border: #2a2452;
+    --rw-line: #3d3570;
+    --rw-accent: #b39dff;
+    --rw-accent-2: #7f6bff;
+    --rw-text: #efeaff;
+    --rw-sub: #b9b0dc;
+    --rw-muted: #8c85b0;
+    --rw-teal: #e0b86b;
+    --rw-red: #f4728c;
+    /* a matchup's two sides: the Herald's violet and Hextech gold (teal against pink clashed, TV 2026-11-03) */
+    --rw-side-a: #b39dff;
+    --rw-side-b: #e0b86b;
+    --rw-on-accent: #120d2c;
+    color-scheme: dark;
+  }
+  /* Classic: the original navy and Hextech gold */
+  :root[data-theme="classic"] {
+    --rw-bg: #091428;
+    --rw-deep: #0a0e17;
+    --rw-surface: #0a1420;
+    --rw-panel: #0a1420e6;
+    --rw-raised: #121e2d;
+    --rw-border: #1e282d;
+    --rw-line: #2c3c44;
+    --rw-accent: #c8aa6e;
+    --rw-accent-2: #a0844e;
+    --rw-text: #f0e6d2;
+    --rw-sub: #9bb3c9;
+    --rw-muted: #7e8e9f;
+    --rw-teal: #0ac8b9;
+    --rw-red: #e84057;
+    /* a matchup's two sides: the client's Hextech blue and gold */
+    --rw-side-a: #0ac8b9;
+    --rw-side-b: #c8aa6e;
+    --rw-on-accent: #091428;
+  }
+  /* TSM: black and white with a steel blue */
+  :root[data-theme="tsm"] {
+    --rw-bg: #09090b;
+    --rw-deep: #050506;
+    --rw-surface: #121215;
+    --rw-panel: #121215e6;
+    --rw-raised: #1b1b20;
+    --rw-border: #26262d;
+    --rw-line: #3a3a44;
+    --rw-accent: #f2f2f2;
+    --rw-accent-2: #c9ccd3;
+    --rw-text: #f5f5f7;
+    --rw-sub: #c4c6cc;
+    --rw-muted: #8e9199;
+    --rw-teal: #5ab4f0;
+    --rw-red: #ff5c6c;
+    /* a matchup's two sides: white and the steel blue */
+    --rw-side-a: #e8e8ec;
+    --rw-side-b: #5ab4f0;
+    --rw-on-accent: #0b0b0d;
+  }
+  /* FlyQuest: FlyQuest green on near-black */
+  :root[data-theme="flyquest"] {
+    --rw-bg: #06100a;
+    --rw-deep: #040a06;
+    --rw-surface: #0b1811;
+    --rw-panel: #0b1811e6;
+    --rw-raised: #122419;
+    --rw-border: #1b3224;
+    --rw-line: #284a35;
+    --rw-accent: #3ddc84;
+    --rw-accent-2: #1fb866;
+    --rw-text: #ecf7ef;
+    --rw-sub: #b2cdb9;
+    --rw-muted: #7f9a87;
+    --rw-teal: #7dd3fc;
+    --rw-red: #ff6b6b;
+    /* a matchup's two sides: FlyQuest green and sky blue */
+    --rw-side-a: #3ddc84;
+    --rw-side-b: #7dd3fc;
+    --rw-on-accent: #03140a;
+  }
+  /* T1: T1 red on black, with championship gold (gold marks wins, orange losses, so red stays T1's) */
+  :root[data-theme="t1"] {
+    --rw-bg: #0b0708;
+    --rw-deep: #070405;
+    --rw-surface: #150c0e;
+    --rw-panel: #150c0ee6;
+    --rw-raised: #201215;
+    --rw-border: #2f1b1f;
+    --rw-line: #47292f;
+    --rw-accent: #ff3b55;
+    --rw-accent-2: #e2012d;
+    --rw-text: #f8ecee;
+    --rw-sub: #d3b8bd;
+    --rw-muted: #a3878c;
+    --rw-teal: #e3c27a;
+    --rw-red: #fb923c;
+    /* a matchup's two sides: championship gold and orange (red stays T1's) */
+    --rw-side-a: #e3c27a;
+    --rw-side-b: #fb923c;
+    --rw-on-accent: #160306;
+  }
+  /* Gen.G: gold on black */
+  :root[data-theme="geng"] {
+    --rw-bg: #0b0a07;
+    --rw-deep: #070604;
+    --rw-surface: #14120c;
+    --rw-panel: #14120ce6;
+    --rw-raised: #1d1a11;
+    --rw-border: #2a2618;
+    --rw-line: #3d3722;
+    --rw-accent: #d4af37;
+    --rw-accent-2: #a8862a;
+    --rw-text: #f3eee0;
+    --rw-sub: #c9bfa3;
+    --rw-muted: #958b70;
+    --rw-teal: #3ec9a7;
+    --rw-red: #f0605d;
+    /* a matchup's two sides: gold and silver */
+    --rw-side-a: #d4af37;
+    --rw-side-b: #bfc5cc;
+    --rw-on-accent: #1a1405;
+  }
+  /* Fnatic: orange on black */
+  :root[data-theme="fnatic"] {
+    --rw-bg: #0a0806;
+    --rw-deep: #060504;
+    --rw-surface: #14100c;
+    --rw-panel: #14100ce6;
+    --rw-raised: #1d1711;
+    --rw-border: #2b2219;
+    --rw-line: #3e3125;
+    --rw-accent: #ff6a13;
+    --rw-accent-2: #e04e00;
+    --rw-text: #f5efe9;
+    --rw-sub: #cdbfb2;
+    --rw-muted: #988a7d;
+    --rw-teal: #35c9b0;
+    --rw-red: #f2556b;
+    /* a matchup's two sides: Fnatic orange and silver */
+    --rw-side-a: #ff6a13;
+    --rw-side-b: #d9d2cb;
+    --rw-on-accent: #1a0b00;
+  }
+  /* Cloud9: sky blue on deep navy */
+  :root[data-theme="cloud9"] {
+    --rw-bg: #07111c;
+    --rw-deep: #050c14;
+    --rw-surface: #0c1a29;
+    --rw-panel: #0c1a29e6;
+    --rw-raised: #122336;
+    --rw-border: #1b2f45;
+    --rw-line: #29435f;
+    --rw-accent: #2fb5f0;
+    --rw-accent-2: #1c8fd0;
+    --rw-text: #eaf6ff;
+    --rw-sub: #a9c4d9;
+    --rw-muted: #7590a8;
+    --rw-teal: #3fd6a2;
+    --rw-red: #f7607a;
+    /* a matchup's two sides: Cloud9 blue and white */
+    --rw-side-a: #2fb5f0;
+    --rw-side-b: #e6f3fb;
+    --rw-on-accent: #04121e;
+  }
+  /* Light: a pale background with deep violet, for daylight and printing */
+  :root[data-theme="light"] {
+    --rw-bg: #f6f5fb;
+    --rw-deep: #ecebf5;
+    --rw-surface: #ffffff;
+    --rw-panel: #ffffffe6;
+    --rw-raised: #f0eef9;
+    --rw-border: #dcd8ec;
+    --rw-line: #c5bfdd;
+    --rw-accent: #5b3fd6;
+    --rw-accent-2: #7c5cff;
+    --rw-text: #17142b;
+    --rw-sub: #46406a;
+    --rw-muted: #6a6588;
+    --rw-teal: #0d7f72;
+    --rw-red: #c92a52;
+    /* a matchup's two sides: the deep violet and a gold dark enough for a pale page */
+    --rw-side-a: #5b3fd6;
+    --rw-side-b: #a87b14;
+    --rw-on-accent: #ffffff;
+    color-scheme: light;
+  }
+  /* the header icon: Rift's own purple, every other theme's second accent */
+  :root,
+  :root[data-theme="rift"] {
+    --rw-support: #720e9e;
+    --rw-on-support: #ffffff;
+  }
+  :root[data-theme]:not([data-theme="rift"]) {
+    --rw-support: var(--rw-accent-2);
+    --rw-on-support: var(--rw-on-accent);
+  }
+  /* white team logos (G2, DK, Team Liquid...) would vanish on the pale background: a thin dark edge */
+  :root[data-theme="light"] img {
+    filter: drop-shadow(0 0 0.8px rgba(23, 20, 43, 0.9)) drop-shadow(0 0 0.8px rgba(23, 20, 43, 0.6));
+  }
+  /* Windows high contrast (forced colours): the system picks the colours; keep every control's edge and the
+     keyboard focus visible */
+  @media (forced-colors: active) {
+    button,
+    select,
+    input,
+    a[role="button"] {
+      border: 1px solid ButtonText;
+    }
+    :focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+
+  html {
+    font-size: 17.5px; /* Scales all rem-based typography up 1 full size (12px -> 13.5px, 14px -> 15.5px, 16px -> 17.5px) */
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--rw-bg);
+    color: var(--rw-text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    overflow: hidden;
+  }
+}
+
+/* Bump arbitrary micro-font labels up 1 size for clear readability */
+.text-\[9px\] {
+  font-size: 11px !important;
+}
+.text-\[10px\] {
+  font-size: 12px !important;
+}
+.text-\[11px\] {
+  font-size: 13px !important;
+}
+
+/* Panels: a lit top edge and a soft shadow under every card; the page's own card (a player's, a team's, the live
+   match) glows faintly in the theme's accent. In the components layer, so a utility class on the element wins. */
+@layer components {
+.rw-lit {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 10px 30px -8px rgb(0 0 0 / 0.35);
+}
+.rw-hot {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 0 1px color-mix(in oklab, var(--rw-accent) 8%, transparent),
+    0 24px 60px -16px color-mix(in oklab, var(--rw-accent) 30%, transparent);
+}
+/* a series being played: the same, in the theme's red */
+.rw-live {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 0 0 1px color-mix(in oklab, var(--rw-red) 10%, transparent),
+    0 20px 50px -16px color-mix(in oklab, var(--rw-red) 32%, transparent);
+}
+:root[data-theme="light"] .rw-lit {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -10px rgb(0 0 0 / 0.12);
+}
+:root[data-theme="light"] .rw-hot {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--rw-accent) 10%, transparent), 0 16px 40px -18px rgb(0 0 0 / 0.25);
+}
+/* a copied picture of a section: no shadow around it */
+.rw-capturing .rw-lit,
+.rw-capturing.rw-lit {
+  box-shadow: none;
+}
+
+/* The top card of a page about one thing (EntityHero): picture | name and facts | actions, the extras (favourite
+   champions, the stages) under the name. Phones: picture and name side by side, the rest underneath. */
+.rw-hero-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "media text" "extra extra";
+  column-gap: 1rem;
+  row-gap: 0.75rem;
+  align-items: center;
+}
+.rw-hero-grid.rw-hero-noextra {
+  grid-template-areas: "media text";
+}
+.rw-hero-grid.rw-hero-nomedia {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "text" "extra";
+}
+.rw-hero-grid.rw-hero-nomedia.rw-hero-noextra {
+  grid-template-areas: "text";
+}
+.rw-hero-media {
+  grid-area: media;
+  position: relative;
+}
+.rw-hero-text {
+  grid-area: text;
+  min-width: 0;
+}
+.rw-hero-extra {
+  grid-area: extra;
+  min-width: 0;
+}
+.rw-hero-aside {
+  grid-area: aside;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .rw-hero-grid {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "media text aside" "media extra aside";
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+  }
+  .rw-hero-grid.rw-hero-noextra {
+    grid-template-areas: "media text aside";
+  }
+  .rw-hero-grid.rw-hero-nomedia {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "text aside" "extra aside";
+  }
+  .rw-hero-grid.rw-hero-nomedia.rw-hero-noextra {
+    grid-template-areas: "text aside";
+  }
+  .rw-hero-extra {
+    align-self: start;
+  }
+}
+/* its numbers: a strip of cells with hairlines between them (the outer ones fall outside and are cut off) */
+.rw-hero-stats {
+  display: grid;
+  overflow: hidden;
+  border-top: 1px solid var(--rw-border);
+}
+.rw-hero-stats > * {
+  margin: -1px 0 0 -1px;
+  border-top: 1px solid var(--rw-border);
+  border-left: 1px solid var(--rw-border);
+  min-width: 0;
+}
+/* columns: --c1 on phones, --c2 from 640 px, --c3 from 1100 px (EntityHero sets them from how many cells there are) */
+.rw-hero-stats {
+  grid-template-columns: repeat(var(--c1, 2), minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .rw-hero-stats {
+    grid-template-columns: repeat(var(--c2, 3), minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .rw-hero-stats {
+    grid-template-columns: repeat(var(--c3, 6), minmax(0, 1fr));
+  }
+}
+}
+
+/* Custom Hextech scrollbars. Sideways ones (wide tables) are thicker and brighter so they're easy to grab. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--rw-deep);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rw-line);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:horizontal {
+  background: color-mix(in oklab, var(--rw-line) 70%, var(--rw-accent) 30%);
+  border: 2px solid var(--rw-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rw-accent);
+}
+
+/* Keyboard focus: a clear ring in the theme's accent (mouse and touch clicks don't show it). In the base layer, so a
+   box that draws its own focus (the search box's border, outline-none) keeps it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--rw-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion (an OS setting): no pulsing, sliding or smooth scrolling. Spinners keep turning, so a load
+   doesn't look frozen. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Phones zoom the page in when a text box with text smaller than 16px gets focus. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* "Save as image" of a stats section: the footer shows only in the picture */
+.rw-capture-only {
+  display: none;
+}
+.rw-capturing .rw-capture-only {
+  display: flex;
+}
+/* a whole page's picture names the page once at the top, not again over every section */
+.rw-capturing-page {
+  padding: 16px;
+  border-radius: 12px;
+}
+.rw-capturing-page .rw-section-context {
+  display: none;
+}
+
+/* A tab's page scrolls across the full window width, so the scrollbar sits at the window's right edge;
+   the content stays centred at a readable width (side padding instead of max-width + auto margins). */
+.page-2xl,
+.page-3xl,
+.page-4xl,
+.page-5xl {
+  padding-left: max(1rem, calc((100% - var(--page-w)) / 2));
+  padding-right: max(1rem, calc((100% - var(--page-w)) / 2));
+}
+.page-2xl {
+  --page-w: 42rem;
+}
+.page-3xl {
+  --page-w: 48rem;
+}
+.page-4xl {
+  --page-w: 56rem;
+}
+.page-5xl {
+  --page-w: 64rem;
+}
+/* Big screens: the page grows and its sections flow into two columns, then three (an ultrawide used to show one
+   narrow column in the middle). .rw-page replaces space-y-3 on page roots: the same gaps, but with margins below
+   each section, so a column's first section sits flush with the top. */
+.rw-page > * {
+  margin-bottom: 0.75rem;
+}
+@media (min-width: 1600px) {
+  .page-4xl,
+  .page-5xl {
+    --page-w: 100rem;
+  }
+  .rw-page {
+    column-count: 2;
+    column-gap: 0.75rem;
+  }
+  /* a wide table (an event's team or player stats) takes the whole width instead of one column */
+  .rw-page .rw-span {
+    column-span: all;
+  }
+  .rw-page > * {
+    break-inside: avoid;
+  }
+  /* the Schedule's match list: two columns of tiles read across (earliest top left), tiles side by side as tall as
+     each other, a day's heading across both columns */
+  .rw-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.75rem;
+  }
+  .rw-tiles > * {
+    margin: 0;
+  }
+  .rw-tiles > .rw-day {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 2300px) {
+  .page-4xl,
+  .page-5xl {
+    --page-w: 140rem;
+  }
+  .rw-page {
+    column-count: 3;
+  }
+  /* pages that are one big table (Tournaments, Rankings, Leagues...): a table 2,200 px wide is hard to read,
+     so they stay at the two-column width, centred */
+  .rw-capped {
+    max-width: 100rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* whole pages that are one list (Live, Schedule, Watchlist, Dispatch, Settings): the same cap, through the
+     page padding so the content stays centred */
+  .page-4xl.rw-capped,
+  .page-5xl.rw-capped {
+    --page-w: 100rem;
+    max-width: none;
+  }
+}
+
+/* Caster sheet (Match prep -> Print sheet): a print-only copy of the page under <body>, black on white. */
+.rw-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  body.rw-printing > *:not(.rw-sheet) {
+    display: none !important;
+  }
+  html:has(body.rw-printing),
+  body.rw-printing {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  body.rw-printing .rw-sheet {
+    display: block !important;
+    color: #111;
+  }
+  .rw-sheet * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #c9c9c9 !important;
+    box-shadow: none !important;
+  }
+  .rw-sheet section,
+  .rw-sheet li,
+  .rw-sheet tr {
+    break-inside: avoid;
+  }
+  .rw-sheet button,
+  .rw-sheet [data-nocapture="1"] {
+    display: none !important;
+  }
+}
+
+/* ---- Flat, stats-first look (every theme): plain page colour, flat panels with hairline edges, solid accents ---- */
+@layer components {
+  /* buttons and chips in the accent colour: the solid colour, with the text colour that reads on it */
+  .bg-rw-accent {
+    color: var(--rw-on-accent);
+  }
+  .bg-rw-accent:hover {
+    filter: brightness(1.08);
+  }
+}
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-head);
+  }
+}
+/* a grid of headline numbers (Stat tiles): one flush block with hairlines between the tiles, not separate boxes
+   (a lone tile keeps its own border) */
+.rw-stats {
+  gap: 0;
+  border-left: 1px solid var(--rw-border);
+  border-top: 1px solid var(--rw-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.rw-stats > * {
+  border: 0;
+  border-right: 1px solid var(--rw-border);
+  border-bottom: 1px solid var(--rw-border);
+  border-radius: 0;
+}
+/* a short last row: its last tile stretches over the empty cells, so the grid's right edge stays straight
+   (11 tiles in 4 columns left a hole and a stepped edge) */
+.rw-stats.grid-cols-2 > :last-child:nth-child(2n + 1),
+.rw-stats.grid-cols-3 > :last-child:nth-child(3n + 2) {
+  grid-column: span 2;
+}
+.rw-stats.grid-cols-3 > :last-child:nth-child(3n + 1) {
+  grid-column: span 3;
+}
+@media (min-width: 40rem) {
+  /* (:nth-child(n) matches every tile: it only lifts this above the phone rules) */
+  .rw-stats[class*="sm:grid-cols-"] > :last-child:nth-child(n) {
+    grid-column: auto;
+  }
+  .rw-stats[class*="sm:grid-cols-4"] > :last-child:nth-child(4n + 3),
+  .rw-stats[class*="sm:grid-cols-5"] > :last-child:nth-child(5n + 4) {
+    grid-column: span 2;
+  }
+  .rw-stats[class*="sm:grid-cols-4"] > :last-child:nth-child(4n + 2),
+  .rw-stats[class*="sm:grid-cols-5"] > :last-child:nth-child(5n + 3) {
+    grid-column: span 3;
+  }
+  .rw-stats[class*="sm:grid-cols-4"] > :last-child:nth-child(4n + 1),
+  .rw-stats[class*="sm:grid-cols-5"] > :last-child:nth-child(5n + 2) {
+    grid-column: span 4;
+  }
+  .rw-stats[class*="sm:grid-cols-5"] > :last-child:nth-child(5n + 1) {
+    grid-column: span 5;
+  }
+}
+/* numbers that line up (tables, scores, stats) in the monospace face */
+.tabular-nums {
+  font-family: var(--font-num);
+}
+.rw-header {
+  background: var(--rw-deep);
+  border-bottom: 1px solid var(--rw-border);
+}
+.rw-logo {
+  color: var(--rw-text);
+  font-family: var(--font-head);
+  letter-spacing: 0.08em;
+}
+.rw-nav {
+  background: var(--rw-bg);
+}
+.rw-tab-active {
+  box-shadow: inset 0 -2px 0 var(--rw-accent);
+}

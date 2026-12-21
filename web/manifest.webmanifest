@@ -1,0 +1,18 @@
+{
+  "name": "Wiltrif",
+  "short_name": "Wiltrif",
+  "description": "Live League of Legends esports scores, schedules, standings, all-time head-to-head records and the 24/7 classic tournament stream.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0a1d",
+  "theme_color": "#0c0a1d",
+  "icons": [
+    { "src": "/icon-192.png?v=3", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png?v=2", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-192-maskable.png?v=3", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-512-maskable.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

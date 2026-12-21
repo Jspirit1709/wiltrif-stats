@@ -1,0 +1,49 @@
+# Node & Web
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Rust & Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+.xwin-cache/
+release/
+*.exe
+*.zip
+
+# Python & Legacy
+__pycache__/
+*.py[cod]
+*$py.class
+*.tmp
+.pytest_cache/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+*.log
+
+# System & IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.suo
+*.user
+
+# Per-machine cargo config
+src-tauri/.cargo/config.toml
+dist-web/
+
+# the photo fetch's records (scripts/stats/photos_lp.py), kept on the stats server
+scripts/stats/photos_lp.json
+scripts/stats/logos_lp.json
+scripts/stats/riot_teams.json
+scripts/stats/ddragon_cache/
+scripts/stats/riot_photos.json
+scripts/stats/riot_players.json
+scripts/stats/team_renames.json
+scripts/stats/team_shorts.json
